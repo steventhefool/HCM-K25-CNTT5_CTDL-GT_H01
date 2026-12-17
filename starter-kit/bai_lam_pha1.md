@@ -11,9 +11,9 @@
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_may | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_may |O(n) |Do hàm phải duyệt qua toàn bộ mảng để kiểm tra có hay không, trường hợp xấu nhất là ở cuối mảng |
+| loc_trung | O(n)|Hàm phải duyệt qua toàn bộ mảng |
+| goi_het |O(n) | len(ds_cho) > 0 khi mà danh sách đã duyệt hết |
 
 ## 4.2. Hàng máy chờ kiểm tra
 
