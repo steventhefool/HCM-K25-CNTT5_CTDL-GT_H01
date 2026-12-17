@@ -1,11 +1,11 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 10
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
-- **Phiên bản Python (gõ `python --version`):**
+- **Họ tên:*Hoàng Dương Nam*
+- **Lớp:*CNTT5*
+- **Link repository:*https://github.com/steventhefool/HCM-K25-CNTT5_CTDL-GT_H01.git*
+- **Hệ điều hành (Windows/macOS):*Window*
+- **Phiên bản Python (gõ `python --version`):*3.14*
 
 ## 4.1. Phân tích độ phức tạp
 
