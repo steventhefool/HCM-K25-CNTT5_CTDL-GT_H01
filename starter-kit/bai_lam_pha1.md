@@ -45,17 +45,17 @@
 ### b) Mã làm hàm la_doi_xung lỗi
 
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
+print("123321")
 
 ```
 
 ### b) Tên lỗi Python báo
 
 ```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
+IndexError: string index out of range
 
 ```
 
 ### b) Nguyên nhân
 
-(Viết 1-2 câu – xoá dòng này)
+Khi test là chẵn phần tử  thì nó sẽ hiển thị lỗi. Khi gần tiến tới base case thì kiểm tra xong cái vị trí 0 và -1 là đầu với cuối thi ở cuối cùng của cái mảng thì nó sẽ không còn gì, nên không có gì để so sánh gây lỗi indexerror. Sửa lại bằng cách khi độ dài của chuỗi <=1 chứ không phải là ==1
