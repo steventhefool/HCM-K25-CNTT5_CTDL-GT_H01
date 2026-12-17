@@ -12,8 +12,8 @@
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
 | tim_may |O(n) |Do hàm phải duyệt qua toàn bộ mảng để kiểm tra có hay không, trường hợp xấu nhất là ở cuối mảng |
-| loc_trung | O(n)|Hàm phải duyệt qua toàn bộ mảng |
-| goi_het |O(n) | len(ds_cho) > 0 khi mà danh sách đã duyệt hết |
+| loc_trung | O(n^2)| Vòng lặp for duyệt n và ở mỗi lần, toán tử not in phải duyệt tuyến tính qua list ketqua |
+| goi_het |O(n^2) | vòng lặp while chạy n lần gọi cho ds_cho.pop(0) đeuef tốn o(n) để dịch chuyển các phần tử còn lại lên đằng trước |
 
 ## 4.2. Hàng máy chờ kiểm tra
 

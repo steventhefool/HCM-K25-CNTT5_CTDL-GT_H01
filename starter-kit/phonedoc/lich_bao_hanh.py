@@ -50,8 +50,10 @@ class LichBaoHanh:
         if ma_bao_hanh not in self.ds_bao_hanh:
             return False
         vi_tri = self.ds_bao_hanh.index(ma_bao_hanh)
+        self.ds_bao_hanh.pop(vi_tri)
         self._lich_su.push(("huy", ma_bao_hanh, vi_tri))
         self._lam_lai.clear()
+        return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã bảo hành.
@@ -63,7 +65,7 @@ class LichBaoHanh:
         
         if thao_tac[0] == "dat":
             ma_bao_hanh = thao_tac[1]
-            self.ds_bao_hanh.remove(ma_bao_hanh)
+            self.ds_bao_hanh.pop()
         else:
             ma_bao_hanh = thao_tac[1]
             vi_tri = thao_tac[2]
@@ -83,6 +85,6 @@ class LichBaoHanh:
         else:
             ma_bao_hanh = thao_tac[1]
             vi_tri = thao_tac[2]
-            self.ds_bao_hanh.remove(ma_bao_hanh)
+            self.ds_bao_hanh.pop(vi_tri)
         self._lich_su.push(thao_tac)
         return ma_bao_hanh       
