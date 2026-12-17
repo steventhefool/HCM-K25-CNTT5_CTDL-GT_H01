@@ -58,4 +58,4 @@ IndexError: string index out of range
 
 ### b) Nguyên nhân
 
-Khi test là chẵn phần tử  thì nó sẽ hiển thị lỗi. Khi gần tiến tới base case thì kiểm tra xong cái vị trí 0 và -1 là đầu với cuối thi ở cuối cùng của cái mảng thì nó sẽ không còn gì, nên không có gì để so sánh gây lỗi indexerror. Sửa lại bằng cách khi độ dài của chuỗi <=1 chứ không phải là ==1
+Khi test là chẵn phần tử  thì nó sẽ hiển thị lỗi. Khi gần tiến tới base case thì kiểm tra xong cái vị trí 0 và -1 là đầu với cuối thi ở cuối cùng của cái mảng thì nó sẽ không còn gì, nên không có gì để so sánh gây lỗi indexerror. Sửa lại basecase bằng cách khi độ dài của chuỗi <=1 chứ không phải là ==1

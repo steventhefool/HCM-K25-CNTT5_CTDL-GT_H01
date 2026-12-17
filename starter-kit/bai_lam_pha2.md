@@ -1,17 +1,17 @@
 # BÀI LÀM PHA 2 – HACKATHON 01
 
 - **Mã đề:** 10
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):**
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**
+- **Họ tên:*Hoàng Dương Nam*
+- **Lớp:*HCM_CNTT5*
+- **Link repository:*https://github.com/steventhefool/HCM-K25-CNTT5_CTDL-GT_H01.git*
+- **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):*Gemini*
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:*https://share.gemini.google/1nS4omKLcYkG*
 
 ## 4.6. Máy rời hàng chờ
 
 > Chấm trực tiếp trên file phonedoc/hang_doi.py (phương thức roi_hang).
 
-- [ ] roi_hang
+- [X] roi_hang
 
 ## 4.7. Kiểm thử roi_hang với pytest
 
@@ -20,7 +20,8 @@
 ### Kết quả chạy python -m pytest -q test_roi_hang.py
 
 ```text
-(Dán kết quả vào đây – xoá dòng này)
+..                                                                                                                                               [100%]
+2 passed in 0.02s
 
 ```
 
@@ -29,24 +30,32 @@
 ### a) Kết quả chạy python kiem_chung.py
 
 ```text
-(Dán toàn bộ kết quả vào đây – xoá dòng này)
+TH1. Hàng rỗng, gọi roi_hang("BH-111")
+   roi_hang trả False; to_list() = []; size() = 0; head is None: True; tail is None: True
+TH2. Hàng chỉ có BH-111, máy đó rời hàng
+   roi_hang trả True; to_list() = []; size() = 0; head is None: True; tail is None: True
+TH3. Hàng BH-111, BH-222, BH-333; máy cuối rời hàng, sau đó thêm BH-444
+   roi_hang trả True; to_list() = ['BH-111', 'BH-222']; size() = 2; head is None: False; tail is None: False
+   Sau khi thêm BH-444: to_list() = ['BH-111', 'BH-222', 'BH-444']; size() = 3; head is None: False; tail is None: False
+TH4. Hàng BH-111, BH-222; gọi roi_hang("BH-999") (không có trong hàng)
+   roi_hang trả False; to_list() = ['BH-111', 'BH-222']; size() = 2; head is None: False; tail is None: False
 
 ```
 
 | Trường hợp | Đúng/Sai so với Mục 4.6 | Nếu Sai: chỗ sai |
 |---|---|---|
-| TH1. Hàng rỗng | | |
-| TH2. Hàng chỉ có 1 máy, máy đó rời hàng | | |
-| TH3. Máy cuối rời hàng, sau đó thêm 1 máy mới | | |
-| TH4. Mã bảo hành không có trong hàng | | |
+| TH1. Hàng rỗng | Đúng  | | 
+| TH2. Hàng chỉ có 1 máy, máy đó rời hàng | Đúng | |
+| TH3. Máy cuối rời hàng, sau đó thêm 1 máy mới | Đúng | |
+| TH4. Mã bảo hành không có trong hàng | Đúng | |
 
 ### b) Độ phức tạp của roi_hang
 
 | Bước | Độ phức tạp (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| Tìm node có giá trị value | | |
-| Gỡ node khỏi hàng (đã biết node đó và node đứng trước) | | |
+| Tìm node có giá trị value | Khi node ở cuối hàng hoặc không có trong hàng $O(n)$ | Ta phải duyệt qua toàn bộ hàng |
+| Gỡ node khỏi hàng (đã biết node đó và node đứng trước) | $O(1)$ | Dù gỡ ở đầu, giữa hay cuối hàng chỉ tốn số phép gán cố định; nhiều thao tác nhất là khi gỡ ở đầu/cuối (hoặc node duy nhất) vì phải cập nhật thêm head hoặc tail bên cạnh liên kết và _size.|
 
 Đổi sang danh sách liên kết đôi, độ phức tạp của cả roi_hang có giảm không? Vì sao?
 
-(Viết 1-2 câu – xoá dòng này)
+Không, độ phức tạp của cả roi_hang vẫn là $O(n)$ vì ta vẫn phải duyệt tuyến tính từ đầu hàng để tìm node có mã bảo hành value (con trỏ prev chỉ giúp gỡ node nhanh hơn nếu đã có tham chiếu trực tiếp tới node đó, không giúp tìm kiếm theo giá trị nhanh hơn $O(n)$).
